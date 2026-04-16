@@ -1,0 +1,123 @@
+
+firmware/firmware.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .memory:
+
+00000000 <start>:
+   0:	4081                	li	ra,0
+   2:	4101                	li	sp,0
+   4:	4181                	li	gp,0
+   6:	4201                	li	tp,0
+   8:	4281                	li	t0,0
+   a:	4301                	li	t1,0
+   c:	4381                	li	t2,0
+   e:	4401                	li	s0,0
+  10:	4481                	li	s1,0
+  12:	4501                	li	a0,0
+  14:	4581                	li	a1,0
+  16:	4601                	li	a2,0
+  18:	4681                	li	a3,0
+  1a:	4701                	li	a4,0
+  1c:	4781                	li	a5,0
+  1e:	4801                	li	a6,0
+  20:	4881                	li	a7,0
+  22:	4901                	li	s2,0
+  24:	4981                	li	s3,0
+  26:	4a01                	li	s4,0
+  28:	4a81                	li	s5,0
+  2a:	4b01                	li	s6,0
+  2c:	4b81                	li	s7,0
+  2e:	4c01                	li	s8,0
+  30:	4c81                	li	s9,0
+  32:	4d01                	li	s10,0
+  34:	4d81                	li	s11,0
+  36:	4e01                	li	t3,0
+  38:	4e81                	li	t4,0
+  3a:	4f01                	li	t5,0
+  3c:	4f81                	li	t6,0
+  3e:	00020137          	lui	sp,0x20
+  42:	070000ef          	jal	ra,b2 <hello>
+  46:	10000537          	lui	a0,0x10000
+  4a:	04400593          	li	a1,68
+  4e:	04f00613          	li	a2,79
+  52:	04e00693          	li	a3,78
+  56:	04500713          	li	a4,69
+  5a:	47a9                	li	a5,10
+  5c:	c10c                	sw	a1,0(a0)
+  5e:	c110                	sw	a2,0(a0)
+  60:	c114                	sw	a3,0(a0)
+  62:	c118                	sw	a4,0(a0)
+  64:	c11c                	sw	a5,0(a0)
+  66:	20000537          	lui	a0,0x20000
+  6a:	075bd5b7          	lui	a1,0x75bd
+  6e:	d1558593          	addi	a1,a1,-747 # 75bcd15 <end+0x75bcc1c>
+  72:	c10c                	sw	a1,0(a0)
+  74:	9002                	ebreak
+
+00000076 <print_chr>:
+  76:	1141                	addi	sp,sp,-16
+  78:	c422                	sw	s0,8(sp)
+  7a:	c606                	sw	ra,12(sp)
+  7c:	47a9                	li	a5,10
+  7e:	842a                	mv	s0,a0
+  80:	00f51463          	bne	a0,a5,88 <print_chr+0x12>
+  84:	4535                	li	a0,13
+  86:	3fc5                	jal	76 <print_chr>
+  88:	020007b7          	lui	a5,0x2000
+  8c:	40b2                	lw	ra,12(sp)
+  8e:	c780                	sw	s0,8(a5)
+  90:	4422                	lw	s0,8(sp)
+  92:	0141                	addi	sp,sp,16
+  94:	8082                	ret
+
+00000096 <print_str>:
+  96:	1141                	addi	sp,sp,-16
+  98:	c422                	sw	s0,8(sp)
+  9a:	c606                	sw	ra,12(sp)
+  9c:	842a                	mv	s0,a0
+  9e:	00044503          	lbu	a0,0(s0)
+  a2:	e509                	bnez	a0,ac <print_str+0x16>
+  a4:	40b2                	lw	ra,12(sp)
+  a6:	4422                	lw	s0,8(sp)
+  a8:	0141                	addi	sp,sp,16
+  aa:	8082                	ret
+  ac:	0405                	addi	s0,s0,1
+  ae:	37e1                	jal	76 <print_chr>
+  b0:	b7fd                	j	9e <print_str+0x8>
+
+000000b2 <hello>:
+  b2:	0ec00513          	li	a0,236
+  b6:	b7c5                	j	96 <print_str>
+  b8:	3a434347          	fmsub.d	ft6,ft6,ft4,ft7,rmm
+  bc:	2820                	fld	fs0,80(s0)
+  be:	5078                	lw	a4,100(s0)
+  c0:	6361                	lui	t1,0x18
+  c2:	4e47206b          	0x4e47206b
+  c6:	2055                	jal	16a <end+0x71>
+  c8:	4952                	lw	s2,20(sp)
+  ca:	562d4353          	0x562d4353
+  ce:	4520                	lw	s0,72(a0)
+  d0:	626d                	lui	tp,0x1b
+  d2:	6465                	lui	s0,0x19
+  d4:	6564                	flw	fs1,76(a0)
+  d6:	2064                	fld	fs1,192(s0)
+  d8:	20434347          	fmsub.s	ft6,ft6,ft4,ft4,rmm
+  dc:	3878                	fld	fa4,240(s0)
+  de:	5f36                	lw	t5,108(sp)
+  e0:	3436                	fld	fs0,360(sp)
+  e2:	2029                	jal	ec <hello+0x3a>
+  e4:	3031                	jal	fffff8f0 <end+0xfffff7f7>
+  e6:	322e                	fld	ft4,232(sp)
+  e8:	302e                	fld	ft0,232(sp)
+  ea:	0000                	unimp
+  ec:	6568                	flw	fa0,76(a0)
+  ee:	6c6c                	flw	fa1,92(s0)
+  f0:	6f77206f          	j	72fe6 <end+0x72eed>
+  f4:	6c72                	flw	fs8,28(sp)
+  f6:	0a64                	addi	s1,sp,284
+	...
+
+000000f9 <end>:
+  f9:	0000                	unimp
+	...

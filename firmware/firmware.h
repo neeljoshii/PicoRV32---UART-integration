@@ -11,6 +11,9 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+//uart
+#define reg_uart_clkdiv (*(volatile uint32_t*)0x02000004)
+
 // irq.c
 uint32_t *irq(uint32_t *regs, uint32_t irqs);
 
@@ -19,9 +22,12 @@ void print_chr(char ch);
 void print_str(const char *p);
 void print_dec(unsigned int val);
 void print_hex(unsigned int val, int digits);
+char getchar(void);
 
 // hello.c
-void hello(void);
+char hello(void);
+void uart_isr(void);
+uint32_t unmask_irq(uint32_t mask);
 
 // sieve.c
 void sieve(void);
